@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lacrañin's Corp | Soluciones Estratégicas de Seguridad Territorial</title>
+  <meta name="description" content="Lacrañin's Corp - Soluciones integrales de seguridad territorial y logística canina de élite para clientes exigentes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05080a;
+      --bg-2: #0a1014;
+      --panel: #0f181d;
+      --panel-2: #16242c;
+      --text: #e6f1f5;
+      --muted: #8daab8;
+      --accent: #00f0c8;
+      --accent-2: #39ff14;
+      --danger: #ff2a6d;
+      --border: rgba(0, 240, 200, 0.25);
+      --glow: 0 0 12px rgba(0, 240, 200, 0.45), 0 0 28px rgba(0, 240, 200, 0.18);
+      --glow-green: 0 0 12px rgba(57, 255, 20, 0.45), 0 0 28px rgba(57, 255, 20, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Share Tech Mono', monospace;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Fondo cyberpunk con rejilla y scanlines */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(0, 240, 200, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 200, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.12) 0px,
+        rgba(0, 0, 0, 0.12) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.35;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: min(1120px, 92vw);
+      margin: 0 auto;
+      padding: 2rem 0;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 3rem;
+      background: linear-gradient(180deg, rgba(0, 240, 200, 0.06), transparent);
+    }
+
+    .classified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      padding: 0.35rem 0.9rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 0 10px rgba(255, 42, 109, 0.25);
+      animation: pulse-danger 2s infinite;
+    }
+
+    .classified-badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--danger);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--danger);
+    }
+
+    @keyframes pulse-danger {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.4rem, 7vw, 5rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-shadow: var(--glow);
+      line-height: 1.05;
+    }
+
+    h1 span {
+      color: var(--accent);
+      text-shadow: var(--glow);
+    }
+
+    .subtitle {
+      margin-top: 0.75rem;
+      color: var(--muted);
+      font-size: clamp(0.9rem, 2.2vw, 1.15rem);
+      letter-spacing: 0.08em;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      padding: 2rem 1rem 4rem;
+    }
+
+    @media (min-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr 1.2fr;
+      }
+    }
+
+    .ceo-frame {
+      position: relative;
+      justify-self: center;
+    }
+
+    .ceo-ring {
+      width: min(280px, 70vw);
+      height: min(280px, 70vw);
+      border-radius: 50%;
+      padding: 6px;
+      background: conic-gradient(from 0deg, var(--accent), var(--accent-2), var(--accent));
+      box-shadow: var(--glow), var(--glow-green);
+      animation: spin-slow 8s linear infinite;
+    }
+
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .ceo-image-wrap {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--panel);
+      border: 3px solid var(--bg);
+      animation: spin-slow 8s linear infinite reverse;
+    }
+
+    .ceo-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ceo-label {
+      position: absolute;
+      bottom: -0.75rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 0.35rem 1rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: var(--glow);
+    }
+
+    .hero-content {
+      text-align: center;
+    }
+
+    @media (min-width: 760px) {
+      .hero-content {
+        text-align: left;
+      }
+    }
+
+    .hero-content h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--accent-2);
+      text-shadow: var(--glow-green);
+    }
+
+    .hero-content .role {
+      display: inline-block;
+      font-size: 1rem;
+      color: var(--text);
+      border-left: 3px solid var(--accent);
+      padding-left: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-content p {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 1.75rem;
+    }
+
+    @media (min-width: 760px) {
+      .hero-content p {
+        margin: 0 0 1.75rem 0;
+      }
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: none;
+      padding: 1rem 1.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: var(--glow), var(--glow-green);
+      text-decoration: none; /* Asegura que no tenga subrayado de enlace */
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 20px rgba(0, 240, 200, 0.55), 0 0 40px rgba(57, 255, 20, 0.25);
+    }
+
+    .cta:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Servicios */
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      text-align: center;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+      text-shadow: var(--glow);
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      font-size: 0.95rem;
+    }
+
+    .services {
+      padding: 2rem 0 4rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: linear-gradient(145deg, var(--panel), var(--panel-2));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      opacity: 0.7;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--glow), 0 14px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: rgba(0, 240, 200, 0.08);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    .card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.15rem;
+      color: var(--accent-2);
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .card .tag {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+    }
+
+    footer strong {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="classified-badge">División de Operaciones Especiales</div>
+      <h1>Lacrañin's <span>Corp</span></h1>
+      <p class="subtitle">Soluciones integrales de seguridad territorial y logística canina de élite. Operaciones globales. Resultados medibles.</p>
+    </header>
+
+    <section class="hero">
+      <div class="ceo-frame">
+        <div class="ceo-ring">
+          <div class="ceo-image-wrap">
+            <!-- RUTA CONFIGURADA CON PEQUEÑIN.JPEG -->
+            <img
+              id="ceo-photo"
+              src="pequeñin.jpeg"
+              alt="Foto del CEO (Pequeñín / Lacrañin)"
+            />
+          </div>
+        </div>
+        <div class="ceo-label">ID: LACRAÑIN-001</div>
+      </div>
+
+      <div class="hero-content">
+        <h2>Pequeñín «Lacrañin»</h2>
+        <div class="role">Director Ejecutivo de Operaciones | Fundador Visionario | Estratega Implacable</div>
+        <p>
+          Con más de una década al frente de operaciones de alta complejidad, el Director Ejecutivo Lacrañin ha redefinido los estándares de la industria. Su liderazgo implacable y visión a largo plazo han consolidado a la corporación como referente indiscutible en soluciones territoriales y logística avanzada. Bajo su mando, cada decisión se ejecuta con precisión, disciplina y resultados medibles.
+        </p>
+        <!-- BOTÓN CON LINK DIRECTO AL VIDEO cyberpunk -->
+        <a class="cta" href="https://youtu.be/BtLSaxRnIhc" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          Firmar Contrato de Adscripción
+        </a>
+      </div>
+    </section>
+
+    <section class="services">
+      <h2 class="section-title">Unidad de Servicios Estratégicos</h2>
+      <p class="section-sub">Infraestructura de élite para operaciones de alto impacto territorial.</p>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="M2 12h4"/><path d="M18 12h4"/></svg>
+          </div>
+          <h3>Morder potos de motociclistas</h3>
+          <p>Operaciones de intervención táctica rápida enfocadas en morder potos de motociclistas que invaden la jurisdicción territorial sin autorización.</p>
+          <span class="tag">Intervención Territorial</span>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v4"/></svg>
+          </div>
+          <h3>Ladridos Tácticos a las 3:00 AM</h3>
+          <p>Sistemas de alerta temprana y disuasión acústica para la protección continua de activos. Cobertura ininterrumpida las 24 horas del día.</p>
+          <span class="tag">24/7</span>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+          </div>
+          <h3>Evasión de Baño Extrema</h3>
+          <p>Protocolos de evasión avanzados diseñados para neutralizar procedimientos de higiene no autorizados. Entrenados, perfeccionados y ejecutados con precisión operativa.</p>
+          <span class="tag">Sigilo Nivel 5</span>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; <span id="year"></span> <strong>Lacrañin's Corp</strong>. Todos los derechos reservados. Términos de servicio sujetos a aprobación corporativa.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Año actual
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
